@@ -149,6 +149,7 @@ export default function HeroWebGLCanvas({ scrollProgressRef }) {
 
     const reduced = prefersReducedMotion()
     const isMobile = window.innerWidth < 768
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches
     const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2)
     renderer.setPixelRatio(dpr)
     renderer.setClearColor(0x06070a, 0)
@@ -207,7 +208,7 @@ export default function HeroWebGLCanvas({ scrollProgressRef }) {
     scene.add(gridMesh)
 
     // 3. Forward-drifting 3D particle dust
-    const count = isMobile ? 160 : 380
+    const count = isMobile ? 110 : 380
     const positions = new Float32Array(count * 3)
     const sizes = new Float32Array(count)
     const seeds = new Float32Array(count)
@@ -256,7 +257,9 @@ export default function HeroWebGLCanvas({ scrollProgressRef }) {
       const ny = -(((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1)
       pointerTarget.set(nx, ny)
     }
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    if (!isCoarse) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true })
+    }
 
     let contextLost = false
     const onLost = (e) => {
@@ -323,7 +326,7 @@ export default function HeroWebGLCanvas({ scrollProgressRef }) {
       if (rafId) cancelAnimationFrame(rafId)
       io.disconnect()
       ro.disconnect()
-      window.removeEventListener('pointermove', onPointerMove)
+      if (!isCoarse) window.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('webglcontextlost', onLost)
       canvas.removeEventListener('webglcontextrestored', onRestored)
       haloGeo.dispose()

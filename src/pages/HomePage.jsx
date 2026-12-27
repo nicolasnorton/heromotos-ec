@@ -118,10 +118,12 @@ export default function HomePage({ onOpenQuote }) {
     })
   }
 
-  // Pointer-reactive 3D parallax on hero bike
+  // Pointer-reactive 3D parallax on hero bike (desktop fine pointers only)
   useEffect(() => {
     const wrap = heroBikeWrapRef.current
-    if (!wrap || prefersReducedMotion()) return undefined
+    if (!wrap || prefersReducedMotion() || window.matchMedia('(pointer: coarse)').matches) {
+      return undefined
+    }
 
     const qx = gsap.quickTo(wrap, 'x', { duration: 0.6, ease: 'power3.out' })
     const qy = gsap.quickTo(wrap, 'y', { duration: 0.6, ease: 'power3.out' })
@@ -138,9 +140,9 @@ export default function HomePage({ onOpenQuote }) {
     return () => window.removeEventListener('pointermove', onMove)
   }, [])
 
-  // 3D tilt card handler
+  // 3D tilt card handler (skipped on touch / coarse pointers)
   const handleCardMove = (e) => {
-    if (prefersReducedMotion()) return
+    if (e.pointerType === 'touch' || prefersReducedMotion()) return
     const card = e.currentTarget
     const rect = card.getBoundingClientRect()
     const px = (e.clientX - rect.left) / rect.width

@@ -16,6 +16,7 @@ body {
   font-size: var(--text-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
@@ -60,6 +61,11 @@ textarea {
   font-family: var(--font-body);
   font-size: var(--text-body);
   color: inherit;
+  touch-action: manipulation;
+}
+
+a {
+  touch-action: manipulation;
 }
 
 button {
@@ -198,7 +204,27 @@ ol {
   font-weight: 500;
   color: var(--ink-body);
   border-radius: var(--radius-control);
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+@media (max-width: 599px) {
+  .segmented {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .segmented::-webkit-scrollbar {
+    display: none;
+  }
+  .segmented__item {
+    min-height: 40px;
+    padding: 0.5rem 0.9rem;
+  }
 }
 
 .segmented__item:hover {
@@ -235,6 +261,7 @@ ol {
   border-radius: var(--radius-control);
   background-color: var(--bg);
   color: var(--ink);
+  font-size: 1rem;
   transition: border-color var(--dur) var(--ease);
 }
 
@@ -248,6 +275,12 @@ ol {
 /* Shared section heading scale */
 .section-block {
   padding-block: var(--section-gap);
+  scroll-margin-top: 84px;
+}
+
+#historia,
+.andes-band {
+  scroll-margin-top: 76px;
 }
 
 .section-heading {

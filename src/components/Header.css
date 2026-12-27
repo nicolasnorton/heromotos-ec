@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   z-index: 60;
-  padding: 12px var(--page-margin);
+  padding: max(10px, env(safe-area-inset-top)) max(var(--page-margin), env(safe-area-inset-right)) 0 max(var(--page-margin), env(safe-area-inset-left));
   pointer-events: none;
 }
 
@@ -12,15 +12,22 @@
   pointer-events: auto;
   max-width: var(--container-max);
   margin-inline: auto;
-  height: 56px;
+  height: 54px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  padding-inline: 16px;
+  padding-inline: 10px 12px;
   background-color: var(--header-bg);
   border: 1px solid var(--header-border);
   border-radius: var(--radius-control);
   transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
+}
+
+@media (min-width: 600px) {
+  .site-header__bar {
+    height: 56px;
+    padding-inline: 16px;
+  }
 }
 
 .site-header.is-scrolled .site-header__bar {
@@ -63,8 +70,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   color: var(--ink);
   border-radius: var(--radius-control);
   transition: background-color var(--dur) var(--ease);
@@ -123,8 +130,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 38px;
+  padding: 0 12px;
   background-color: var(--brand-red);
   color: #FFFFFF;
   font-size: var(--text-sm);
@@ -132,6 +139,13 @@
   border-radius: var(--radius-control);
   white-space: nowrap;
   transition: background-color var(--dur) var(--ease);
+}
+
+@media (min-width: 600px) {
+  .site-header__cta {
+    min-height: 36px;
+    padding: 0 14px;
+  }
 }
 
 .site-header__cta:hover {
@@ -147,8 +161,9 @@
   color: var(--ink);
   display: flex;
   flex-direction: column;
-  padding: 20px var(--page-margin) 32px;
+  padding: max(16px, env(safe-area-inset-top)) max(var(--page-margin), env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(var(--page-margin), env(safe-area-inset-left));
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .drawer__top {

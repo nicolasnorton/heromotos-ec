@@ -290,39 +290,45 @@ export default function ScrollShowcase({ onOpenQuote }) {
         </div>
       </div>
 
-      {/* Mobile clean stacked fallback (zero trapped pin) */}
-      <div className="showcase-mobile wrap">
-        {ACTS.map((act) => (
-          <article key={act.id} className="showcase-mobile__card">
-            <div className="showcase-mobile__media">
-              <img src={act.image} alt={`Hero ${act.name}`} loading="lazy" decoding="async" />
-            </div>
-            <span className="showcase-info__cat">{act.label}</span>
-            <h3 className="showcase-mobile__title">{act.name}</h3>
-            <p className="showcase-mobile__copy">{act.copy}</p>
-            <div className="showcase-mobile__specs tabular">
-              <span>{act.cc}</span>
-              <span>{act.hp}</span>
-              <strong>{act.price}</strong>
-            </div>
-            <div className="showcase-actions">
-              {act.externalHref ? (
-                <a
-                  href={act.externalHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn btn--primary"
-                >
-                  {act.ctaLabel}
-                </a>
-              ) : (
-                <Link to={act.to} className="btn btn--primary">
-                  {act.ctaLabel}
-                </Link>
-              )}
-            </div>
-          </article>
-        ))}
+      {/* Mobile clean swipeable scroll-snap rail (zero trapped pin) */}
+      <div className="showcase-mobile-wrap">
+        <div className="showcase-mobile__head wrap">
+          <h2>Gama destacada</h2>
+          <span>Desliza para explorar</span>
+        </div>
+        <div className="showcase-mobile">
+          {ACTS.map((act) => (
+            <article key={act.id} className="showcase-mobile__card">
+              <div className="showcase-mobile__media">
+                <img src={act.image} alt={`Hero ${act.name}`} loading="lazy" decoding="async" />
+              </div>
+              <span className="showcase-info__cat">{act.label}</span>
+              <h3 className="showcase-mobile__title">{act.name}</h3>
+              <p className="showcase-mobile__copy">{act.copy}</p>
+              <div className="showcase-mobile__specs tabular">
+                <span>{act.cc}</span>
+                <span>{act.hp}</span>
+                <strong>{act.price}</strong>
+              </div>
+              <div className="showcase-actions">
+                {act.externalHref ? (
+                  <a
+                    href={act.externalHref}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn btn--primary"
+                  >
+                    {act.ctaLabel}
+                  </a>
+                ) : (
+                  <Link to={act.to} className="btn btn--primary">
+                    {act.ctaLabel}
+                  </Link>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   )

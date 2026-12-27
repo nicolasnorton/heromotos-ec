@@ -1,10 +1,17 @@
 /* Shared interior page styles */
 
 .page-hero {
-  padding-top: 112px;
-  padding-bottom: 2.5rem;
+  padding-top: max(96px, calc(76px + env(safe-area-inset-top)));
+  padding-bottom: 2rem;
   border-bottom: 1px solid var(--line);
   background-color: var(--bg);
+}
+
+@media (min-width: 600px) {
+  .page-hero {
+    padding-top: 112px;
+    padding-bottom: 2.5rem;
+  }
 }
 
 .page-hero h1 {
@@ -30,6 +37,7 @@
 .table-wrap {
   width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line);
   border-radius: var(--radius-surface);
 }
@@ -78,11 +86,17 @@
   background-color: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-surface);
-  padding: clamp(1.5rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 4vw, 3rem);
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 320px;
+  min-height: 240px;
+}
+
+@media (min-width: 600px) {
+  .detail-visual {
+    min-height: 320px;
+  }
 }
 
 .detail-visual img {
@@ -104,7 +118,13 @@
   margin-top: 1.5rem;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.85rem;
+  gap: 0.75rem;
+}
+
+@media (max-width: 599px) {
+  .detail-actions .btn {
+    flex: 1 1 100%;
+  }
 }
 
 .detail-list {

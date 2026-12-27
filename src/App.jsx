@@ -33,7 +33,11 @@ function AppShell() {
     } catch {
       /* ignore */
     }
-  }, [theme])
+    const meta = document.querySelector('meta[name="theme-color"]')
+    if (meta) {
+      meta.setAttribute('content', path === '/' || theme === 'dark' ? '#06070A' : '#FFFFFF')
+    }
+  }, [theme, path])
 
   const openQuote = useCallback((modelName = '') => {
     setQuoteModel(modelName)

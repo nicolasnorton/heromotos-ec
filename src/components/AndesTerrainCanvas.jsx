@@ -68,6 +68,7 @@ export default function AndesTerrainCanvas({ scrollProgressRef }) {
 
     const reduced = prefersReducedMotion()
     const isMobile = window.innerWidth < 768
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2))
     renderer.setClearColor(0x06070a, 0)
 
@@ -122,7 +123,9 @@ export default function AndesTerrainCanvas({ scrollProgressRef }) {
       const ny = -(((e.clientY - rect.top) / Math.max(rect.height, 1)) * 2 - 1)
       pointerTarget.set(nx, ny)
     }
-    window.addEventListener('pointermove', onPointerMove, { passive: true })
+    if (!isCoarse) {
+      window.addEventListener('pointermove', onPointerMove, { passive: true })
+    }
 
     let contextLost = false
     const onLost = (e) => {
@@ -177,7 +180,7 @@ export default function AndesTerrainCanvas({ scrollProgressRef }) {
       if (rafId) cancelAnimationFrame(rafId)
       io.disconnect()
       ro.disconnect()
-      window.removeEventListener('pointermove', onPointerMove)
+      if (!isCoarse) window.removeEventListener('pointermove', onPointerMove)
       canvas.removeEventListener('webglcontextlost', onLost)
       canvas.removeEventListener('webglcontextrestored', onRestored)
       geo.dispose()
