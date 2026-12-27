@@ -1,0 +1,138 @@
+{
+  "taste_session_id": "ses_e34b56f3b960469eba61c63b4785b958",
+  "client_identity": {
+    "source": "extracted",
+    "client_name": "Hero MotoCorp Ecuador",
+    "url": "https://heromotos.com.ec/",
+    "extraction_id": "b45b3d1e-68de-4544-ab1b-30a898eb0e5b",
+    "colors": {
+      "brand_red": "#E01F25",
+      "brand_red_hover": "#BF181D",
+      "brand_red_deep": "#931317",
+      "white_ground": "#FFFFFF",
+      "surface": "#F5F5F5",
+      "surface_alt": "#EDEDED",
+      "black_ink": "#000000",
+      "slate_body": "#4B4F58",
+      "meta_gray_adjusted": "#595D66",
+      "dark_studio_bg": "#06070A",
+      "dark_studio_surface": "#111318"
+    },
+    "typography": {
+      "display": "Saira Condensed (600, 700)",
+      "body": "DM Sans (400, 500, 700)",
+      "source_note": "Extracted from heromotos.com.ec; loaded from Google Fonts with tabular-nums for specs and prices."
+    },
+    "logo_files": [
+      "/official/hero-logo.png",
+      "/official/hero-logo@2x.png",
+      "/official/hero-logo-light.png",
+      "/official/hero-logo-light@2x.png",
+      "/official/favicon.png"
+    ]
+  },
+  "searches": [
+    {
+      "id": "bf08ff53-924e-458e-a6b2-6f2b4263c77b",
+      "query": "motorcycle manufacturer catalog and showroom",
+      "depth": "deep",
+      "results": ["https://landmoto.io/", "https://surge.peachworlds.com/", "https://ujet.com/"]
+    },
+    {
+      "id": "b109df94-6e2b-48f8-8dd6-54937b3b9655",
+      "seed": "https://ujet.com/",
+      "query": "motorcycle lineup catalog and dealer showroom",
+      "results": ["landmoto.io", "cruise-nippon.com", "davincimotor.com", "stromerbike.com", "max.ng", "cowboy.bike"]
+    },
+    {
+      "id": "4a8a0334-12c9-4fcb-9dfe-692e4cd5d102",
+      "seed": "https://surge.peachworlds.com/",
+      "query": "motorcycle lineup catalog and dealer showroom",
+      "results": ["cruise-nippon.com", "landmoto.io", "spdrive.fr", "dustmoto.com", "oryzo.ai", "vanmoof.com"]
+    },
+    {
+      "id": "fa7a8829-ce71-4d23-9007-c4a752bb5146",
+      "seed": "https://vanmoof.com/",
+      "query": "motorcycle models showcase dealer network and warranty",
+      "results": ["landmoto.io", "cruise-nippon.com", "max.ng", "dustmoto.com", "spdrive.fr", "stromerbike.com"]
+    }
+  ],
+  "selection": {
+    "role_layout": {
+      "search_id": "fa7a8829-ce71-4d23-9007-c4a752bb5146",
+      "hex_pair": "46",
+      "decimal": 70,
+      "modulo": "70 % 6 = 4",
+      "selected": "https://vanmoof.com/",
+      "local_slices": "research/refs/vanmoof_slice_0..6.jpg",
+      "stripped_tricks": [
+        "neon yellow top promo banner (#E6F900)",
+        "diagonal arrow glyphs inside buttons",
+        "IF Gold Award floating corner badge",
+        "pill-shaped header logo capsule"
+      ]
+    },
+    "role_color": "client_identity (Hero MotoCorp Ecuador extraction b45b3d1e)",
+    "role_type": "client_identity (Hero MotoCorp Ecuador extraction b45b3d1e)"
+  },
+  "transformations": [
+    {
+      "name": "Mirror",
+      "scope": "Opening hero composition and alternating full-bleed bands",
+      "change": "Flipped VanMoof's hero axis so the monumental display heading anchors opposite the studio motorcycle frame, alternating text-side cadence across lower full-bleed bands."
+    },
+    {
+      "name": "Square off",
+      "scope": "System-wide via :root tokens (--radius-surface, --radius-control)",
+      "change": "Shifted VanMoof's 8px-12px rounded cards and frames to crisp 2px architectural chamfers across header, cards, bento tiles, buttons, inputs, modals, and footer."
+    },
+    {
+      "name": "Stretch",
+      "scope": "Split/bento ratios across model showcases, service bento trio, and footer",
+      "change": "Stretched 50/50 (6/6) splits to asymmetric 58/42 (7/5 columns on the 12-column desktop grid)."
+    }
+  ],
+  "contrast_pairs": [
+    { "role": "Body on white", "font": "DM Sans 400", "fg": "#4B4F58", "bg": "#FFFFFF", "ratio": "8.2:1" },
+    { "role": "Heading on white", "font": "Saira Condensed 700", "fg": "#000000", "bg": "#FFFFFF", "ratio": "21:1" },
+    { "role": "Muted label on surface", "font": "DM Sans 500", "fg": "#595D66", "bg": "#F5F5F5", "ratio": "6.1:1" },
+    { "role": "CTA label on Hero Red", "font": "DM Sans 700", "fg": "#FFFFFF", "bg": "#E01F25", "ratio": "4.9:1" },
+    { "role": "Body on dark studio", "font": "DM Sans 400", "fg": "#D6D8DE", "bg": "#06070A", "ratio": "14.3:1" }
+  ],
+  "responsive_grid": {
+    "phone_0_599": { "columns": 4, "margin": "16px", "gutter": "16px" },
+    "tablet_600_904": { "columns": 8, "margin": "32px", "gutter": "24px" },
+    "tablet_905_1239": { "columns": 12, "body": "840px", "gutter": "24px" },
+    "laptop_1240_1439": { "columns": 12, "gutter": "24px" },
+    "desktop_1440_plus": { "columns": 12, "max_width": "1360px", "gutter": "24px" }
+  },
+  "dedicated_flagship_link": "https://ora.nicolasnorton.workers.dev",
+  "qa_verification": {
+    "date": "2026-12-26",
+    "lint": "oxlint: 0 warnings, 0 errors (18 files)",
+    "build": "vite build: clean (CSS 23.76 kB / 4.78 kB gzip, JS 302.62 kB / 89.43 kB gzip)",
+    "viewports": {
+      "desktop_1440x900": { "scrollWidth": 1440, "clientWidth": 1440, "overflow": false },
+      "mobile_min_500": { "scrollWidth": 500, "clientWidth": 500, "overflow": false }
+    },
+    "fonts_loaded": ["DM Sans:400", "DM Sans:500", "DM Sans:700", "Saira Condensed:700"],
+    "images": { "home_total": 14, "broken": 0 },
+    "console_errors": 0,
+    "copy_guardrails": { "em_dashes": false, "diagonal_arrows": false },
+    "polish_pass": [
+      "Replaced hero banner xpulse200pro-banner.jpg (had baked-in poster text and white border) with text-free studio macro cat-doble.jpg faded into #06070A preserving Mirror right alignment.",
+      "Replaced Band 2 hunk160r4v-studio-dark.webp (had baked-in studio caption) with transparent official Hunk160R-4VPro_verdeNeon.png on radial dark studio backdrop."
+    ],
+    "interactive_checks": {
+      "category_filter": "Urbanas -> 2, Todas -> 8",
+      "news_carousel": "Next arrow updates active headline",
+      "theme_toggle": "light -> dark -> light",
+      "quote_modal": "opens and closes cleanly",
+      "modelos_route": "8 cards, 8 comparison rows",
+      "model_detail_route": "Xpulse 200 Pro 4V: 9 specs, 2 PDF links",
+      "dealers_route": "54 dealers total, search 'Cuenca' -> 3",
+      "warranty_route": "3 tabs, switches cleanly",
+      "hunk_external_link": "https://ora.nicolasnorton.workers.dev/"
+    }
+  }
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta
+      name="description"
+      content="Hero MotoCorp Ecuador: catálogo oficial de motocicletas urbanas, doble propósito, scooter y trabajo, red de 54 tiendas y talleres autorizados, repuestos genuinos y 5 años o 60,000 km de garantía."
+    />
+    <meta property="og:title" content="Hero MotoCorp Ecuador | Motocicletas, Talleres y Garantía Oficial" />
+    <meta property="og:description" content="Explora Hunk 160R 4V, Hunk 125R, Xpulse 200 4V, Xpulse 200 Pro 4V, Xoom 125, Xoom 110, Eco 150 y Eco Deluxe en Ecuador." />
+    <meta property="og:image" content="/official/Hunk160R-4VPro_verdeNeon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <title>Hero MotoCorp Ecuador | Catálogo Oficial</title>
+
+    <link rel="icon" type="image/png" href="/official/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Saira+Condensed:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      ;(function () {
+        var t = 'light'
+        try {
+          var s = localStorage.getItem('hero_theme')
+          if (s === 'light' || s === 'dark') t = s
+        } catch (e) {}
+        document.documentElement.dataset.theme = t
+      })()
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

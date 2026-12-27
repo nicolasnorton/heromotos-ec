@@ -1,0 +1,578 @@
+/* HomePage — VanMoof full-page cadence with Mirror, Square off (2px), Stretch (58/42) */
+
+.home-hero {
+  position: relative;
+  min-height: min(92svh, 860px);
+  margin: 0;
+  background-color: var(--dark-bg);
+  color: var(--dark-ink);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  padding-top: 88px;
+}
+
+.home-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.home-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+}
+
+@media (min-width: 905px) {
+  .home-hero__media img {
+    width: 66%;
+    object-fit: cover;
+    object-position: center 35%;
+    -webkit-mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 58%, transparent 100%);
+  }
+}
+
+.home-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to left,
+    rgba(6, 7, 10, 0.96) 0%,
+    rgba(6, 7, 10, 0.72) 40%,
+    rgba(6, 7, 10, 0.18) 72%,
+    rgba(6, 7, 10, 0.25) 100%
+  );
+}
+
+.home-hero__inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-block: clamp(2.5rem, 6vh, 4.5rem);
+}
+
+/* Mirror transformation: headline anchored on opposite (right) side vs VanMoof left */
+.home-hero__content {
+  max-width: 580px;
+}
+
+@media (min-width: 905px) {
+  .home-hero__content {
+    margin-left: auto;
+    text-align: right;
+    align-items: flex-end;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.home-hero__title {
+  color: #FFFFFF;
+  font-size: clamp(3.5rem, 8.2vw, 7.25rem);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.home-hero__copy {
+  margin-top: 1.1rem;
+  color: var(--dark-body);
+  font-size: var(--text-body);
+  max-width: 36ch;
+}
+
+.home-hero__action {
+  margin-top: 1.75rem;
+}
+
+/* Band 2: Full-bleed Hunk 160R 4V flagship takeover (dedicated ora.nicolasnorton.workers.dev link) */
+.flagship-band {
+  position: relative;
+  background-color: var(--dark-bg);
+  color: #FFFFFF;
+  border-top: 1px solid var(--dark-line);
+  overflow: hidden;
+}
+
+.flagship-band__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  min-height: clamp(440px, 60vh, 580px);
+  gap: 2rem;
+}
+
+@media (min-width: 905px) {
+  /* Stretch transformation: asymmetric 58/42 (7/5) split */
+  .flagship-band__grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.flagship-band__visual {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: radial-gradient(circle at 50% 55%, rgba(255, 255, 255, 0.08) 0%, rgba(6, 7, 10, 0) 68%);
+  border-radius: var(--radius-surface);
+}
+
+.flagship-band__visual img {
+  max-width: 92%;
+  max-height: 92%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.55));
+}
+
+.flagship-band__copy {
+  padding-block: 2rem 3rem;
+}
+
+@media (min-width: 905px) {
+  .flagship-band__copy {
+    padding-block: 3rem;
+    padding-left: 1rem;
+  }
+}
+
+.flagship-band__copy h2 {
+  color: #FFFFFF;
+  font-size: clamp(2.5rem, 4.8vw, 4rem);
+  line-height: 0.96;
+}
+
+.flagship-band__copy p {
+  margin-top: 1rem;
+  color: var(--dark-body);
+}
+
+.flagship-band__price {
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  font-variant-numeric: tabular-nums;
+}
+
+.flagship-band__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+/* Band 3: Light studio Gama Oficial + 4-column hairline Respaldo strip */
+.lineup-band {
+  background-color: var(--bg);
+}
+
+.lineup-band__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 2.25rem;
+}
+
+.models-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+}
+
+@media (min-width: 600px) {
+  .models-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .models-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.model-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg);
+  padding: 1.5rem;
+  transition: background-color var(--dur) var(--ease);
+}
+
+.model-card:hover {
+  background-color: var(--surface);
+}
+
+.model-card__media {
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  background-color: var(--surface);
+  border-radius: var(--radius-surface);
+  padding: 0.75rem;
+}
+
+.model-card__media img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.model-card__cat {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.model-card__name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.05;
+}
+
+.model-card__meta {
+  margin-top: 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+}
+
+.model-card__foot {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.model-card__price {
+  font-weight: 700;
+  color: var(--ink);
+  font-size: var(--text-body);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 4-column hairline Respaldo strip (mirrors VanMoof's 4-col hairline grid) */
+.respaldo-strip {
+  margin-top: 3.5rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 600px) {
+  .respaldo-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .respaldo-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.respaldo-item {
+  padding: 2rem 1.5rem 2rem 0;
+}
+
+@media (min-width: 1024px) {
+  .respaldo-item {
+    padding: 2.25rem 1.5rem;
+    border-left: 1px solid var(--line);
+  }
+  .respaldo-item:first-child {
+    border-left: 0;
+    padding-left: 0;
+  }
+}
+
+.respaldo-item__value {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 2.8vw, 2.5rem);
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.respaldo-item__title {
+  margin-top: 0.5rem;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.respaldo-item__desc {
+  margin-top: 0.4rem;
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+}
+
+/* Band 4: Full-bleed Rally / Adventure band */
+.adventure-band {
+  position: relative;
+  min-height: clamp(420px, 58vh, 560px);
+  background-color: var(--dark-bg);
+  color: #FFFFFF;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.adventure-band img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.adventure-band__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to right,
+    rgba(6, 7, 10, 0.86) 0%,
+    rgba(6, 7, 10, 0.45) 55%,
+    rgba(6, 7, 10, 0.16) 100%
+  );
+}
+
+.adventure-band__inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.adventure-band h2 {
+  color: #FFFFFF;
+  font-size: clamp(2.4rem, 4.8vw, 3.75rem);
+  max-width: 16ch;
+}
+
+.adventure-band p {
+  margin-top: 0.9rem;
+  color: var(--dark-body);
+  max-width: 44ch;
+}
+
+.adventure-band .btn {
+  margin-top: 1.5rem;
+}
+
+/* Band 5: Two-column hairline Noticias editorial band */
+.news-band {
+  background-color: var(--bg);
+}
+
+.news-band__grid {
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 905px) {
+  .news-band__grid {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+.news-band__lead {
+  padding-block: 2.5rem;
+  padding-right: 2rem;
+}
+
+.news-band__lead h2 {
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+}
+
+.news-band__lead p {
+  margin-top: 0.75rem;
+  color: var(--ink-body);
+}
+
+.news-band__item {
+  padding-block: 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 905px) {
+  .news-band__item {
+    border-left: 1px solid var(--line);
+    padding-left: 2.5rem;
+    grid-template-columns: 1fr 220px;
+  }
+}
+
+.news-band__thumb {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-surface);
+}
+
+.news-band__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.news-band__item h3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.news-band__item p {
+  margin-top: 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+}
+
+.news-band__controls {
+  margin-top: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.news-band__arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.arrow-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-control);
+  color: var(--ink);
+  transition: background-color var(--dur) var(--ease), border-color var(--dur) var(--ease);
+}
+
+.arrow-btn:hover {
+  background-color: var(--surface);
+  border-color: var(--ink);
+}
+
+/* Band 6: Asymmetric 58/42 (7/5) Bento Trio */
+.bento-band {
+  padding-top: 0;
+  padding-bottom: var(--section-gap);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--grid-gutter);
+}
+
+@media (min-width: 905px) {
+  .bento-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.bento-stack {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  gap: var(--grid-gutter);
+}
+
+.bento-tile {
+  position: relative;
+  border-radius: var(--radius-surface);
+  padding: clamp(1.75rem, 3.2vw, 2.75rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+
+.bento-tile--tall {
+  min-height: 440px;
+  background-color: var(--surface);
+  color: var(--ink);
+}
+
+.bento-tile--dark {
+  background-color: var(--dark-bg);
+  color: #FFFFFF;
+  border-color: var(--dark-line);
+}
+
+.bento-tile--dark h3,
+.bento-tile--dark p {
+  color: #FFFFFF;
+}
+
+.bento-tile--dark p {
+  color: var(--dark-body);
+}
+
+.bento-tile--light {
+  background-color: var(--surface-alt);
+  color: var(--ink);
+}
+
+.bento-tile--tall img {
+  margin-top: 1.5rem;
+  width: 100%;
+  max-height: 260px;
+  object-fit: contain;
+  align-self: center;
+}
+
+.bento-tile h3 {
+  font-size: clamp(1.85rem, 3vw, 2.5rem);
+  line-height: 1.02;
+}
+
+.bento-tile p {
+  margin-top: 0.75rem;
+  max-width: 42ch;
+}
+
+.bento-tile__cta {
+  margin-top: 1.5rem;
+  align-self: flex-start;
+}

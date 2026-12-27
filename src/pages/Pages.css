@@ -1,0 +1,332 @@
+/* Shared interior page styles */
+
+.page-hero {
+  padding-top: 112px;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
+}
+
+.page-hero h1 {
+  font-size: clamp(2.75rem, 5.5vw, 4.5rem);
+  line-height: 0.96;
+}
+
+.page-hero p {
+  margin-top: 0.9rem;
+  color: var(--ink-body);
+  font-size: var(--text-body);
+}
+
+.page-hero__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* Comparison table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+}
+
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+  min-width: 560px;
+}
+
+.spec-table th,
+.spec-table td {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.spec-table th {
+  font-weight: 700;
+  color: var(--ink);
+  background-color: var(--surface);
+}
+
+.spec-table tr:last-child td,
+.spec-table tr:last-child th {
+  border-bottom: 0;
+}
+
+/* Model Detail */
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (min-width: 905px) {
+  .detail-grid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.detail-visual {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  padding: clamp(1.5rem, 4vw, 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+}
+
+.detail-visual img {
+  max-height: 420px;
+  width: auto;
+  object-fit: contain;
+}
+
+.detail-price {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.detail-actions {
+  margin-top: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.detail-list {
+  margin-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+.detail-list li {
+  padding-block: 0.85rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-body);
+}
+
+.pdf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+/* Dealers Directory */
+.filter-bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .filter-bar {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.dealer-count {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.dealers-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1px;
+  background-color: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .dealers-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1120px) {
+  .dealers-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dealer-card {
+  background-color: var(--bg);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.dealer-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+}
+
+.dealer-card__loc {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--brand-red);
+}
+
+.dealer-card__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+}
+
+.dealer-card__links {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: var(--text-sm);
+}
+
+/* Warranty & Maintenance */
+.steps-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.step-card {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--ink);
+}
+
+.step-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem 2rem;
+}
+
+@media (min-width: 768px) {
+  .checklist-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.checklist-grid li {
+  padding-block: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+  display: flex;
+  gap: 0.75rem;
+}
+
+.checklist-num {
+  font-weight: 700;
+  color: var(--brand-red);
+  min-width: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* News & Tips */
+.articles-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .articles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.article-card {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.5rem;
+}
+
+.article-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: var(--radius-surface);
+  margin-bottom: 1rem;
+}
+
+.article-card__meta {
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.article-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  line-height: 1.08;
+  margin-bottom: 0.6rem;
+}
+
+.article-card p {
+  font-size: var(--text-sm);
+  color: var(--ink-body);
+  margin-bottom: 1rem;
+}
+
+.form-panel {
+  max-width: 640px;
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-surface);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 600px) {
+  .form-row-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
+
+.notice-ok {
+  padding: 1.25rem;
+  border: 1px solid var(--ink);
+  border-radius: var(--radius-surface);
+  background-color: var(--bg);
+}

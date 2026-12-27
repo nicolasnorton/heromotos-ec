@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moodboard — Hero MotoCorp Ecuador</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Saira+Condensed:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; font-family: 'DM Sans', sans-serif; background: #F5F5F5; color: #000000; padding: 32px; }
+    h1, h2, h3 { font-family: 'Saira Condensed', sans-serif; margin: 0 0 12px; letter-spacing: -0.01em; }
+    .section { background: #FFFFFF; padding: 28px; margin-bottom: 24px; border: 1px solid rgba(0,0,0,0.12); border-radius: 2px; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border: 1px solid rgba(0,0,0,0.1); border-radius: 2px; overflow: hidden; }
+    .swatch-box { height: 72px; }
+    .swatch-info { padding: 8px 10px; font-size: 13px; }
+    .refs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+    .refs figure { margin: 0; border: 1px solid rgba(0,0,0,0.1); border-radius: 2px; overflow: hidden; }
+    .refs img { width: 100%; display: block; object-fit: cover; height: 180px; }
+    .refs figcaption { padding: 8px 10px; font-size: 13px; color: #4B4F58; }
+    .specimen-dark { background: #06070A; color: #FFFFFF; padding: 28px; border-radius: 2px; margin-top: 16px; }
+    .btn { display: inline-block; background: #E01F25; color: #FFFFFF; padding: 12px 22px; font-weight: 700; text-decoration: none; border-radius: 2px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <div class="section">
+    <h1>Identidad Oficial — Hero MotoCorp Ecuador</h1>
+    <p>Extracción Taste Engine: <code>b45b3d1e-68de-4544-ab1b-30a898eb0e5b</code> (heromotos.com.ec)</p>
+    <div style="display:flex;gap:24px;align-items:center;margin:16px 0;">
+      <img src="public/official/hero-logo-light@2x.png" alt="Hero logo light" height="36" />
+      <span style="background:#06070A;padding:10px 16px;border-radius:2px;"><img src="public/official/hero-logo@2x.png" alt="Hero logo dark" height="36" /></span>
+    </div>
+    <div class="swatches">
+      <div class="swatch"><div class="swatch-box" style="background:#E01F25"></div><div class="swatch-info"><strong>Hero Red</strong><br>#E01F25 · Acento</div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#FFFFFF"></div><div class="swatch-info"><strong>White</strong><br>#FFFFFF · Fondo</div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#F5F5F5"></div><div class="swatch-info"><strong>Surface</strong><br>#F5F5F5 · Superficie</div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#000000"></div><div class="swatch-info"><strong>Black</strong><br>#000000 · Títulos</div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#4B4F58"></div><div class="swatch-info"><strong>Slate Text</strong><br>#4B4F58 · Cuerpo</div></div>
+      <div class="swatch"><div class="swatch-box" style="background:#06070A"></div><div class="swatch-info"><strong>Obsidian Studio</strong><br>#06070A · Bloques oscuros</div></div>
+    </div>
+    <div class="specimen-dark">
+      <h2 style="font-size:48px;line-height:0.98;">Sin importar cuál sea el reto, hay una Hero para Ecuador.</h2>
+      <p style="color:#D6D8DE;max-width:60ch;margin:12px 0;">Tipografía de display en Saira Condensed 700 y lectura limpia en DM Sans 400/500/700 con números tabulares.</p>
+      <a class="btn" href="#gama">Explorar gama oficial</a>
+    </div>
+  </div>
+  <div class="section">
+    <h2>Referencia de Layout Seleccionada — vanmoof.com</h2>
+    <p>Transformaciones: <strong>Mirror</strong> (eje hero invertido), <strong>Square off</strong> (radio de 2px global), <strong>Stretch</strong> (proporciones 58/42 asimétricas).</p>
+    <div class="refs">
+      <figure><img src="research/refs/vanmoof_slice_0.jpg" alt="VanMoof hero" /><figcaption>VanMoof — Hero framing</figcaption></figure>
+      <figure><img src="research/refs/vanmoof_slice_2.jpg" alt="VanMoof features" /><figcaption>VanMoof — 4-column hairline grid</figcaption></figure>
+      <figure><img src="research/refs/vanmoof_slice_5.jpg" alt="VanMoof bento" /><figcaption>VanMoof — Asymmetric bento trio</figcaption></figure>
+      <figure><img src="research/refs/landmoto_first.jpg" alt="LAND" /><figcaption>LAND — Showroom lineup candidate</figcaption></figure>
+      <figure><img src="research/refs/ujet_first.jpg" alt="UJET" /><figcaption>UJET — Light studio seed</figcaption></figure>
+      <figure><img src="research/refs/ezbike_first.jpg" alt="ezBike" /><figcaption>ezBike — Minimal showroom candidate</figcaption></figure>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* Hero MotoCorp Ecuador — Design System Tokens
+ * Client Identity: extracted from heromotos.com.ec (b45b3d1e)
+ * Layout Source: vanmoof.com (Mirror, Square off 2px, Stretch 58/42)
+ */
+
+:root {
+  /* Brand Palette (fixed from Hero MotoCorp Ecuador) */
+  --brand-red: #E01F25;
+  --brand-red-hover: #BF181D;
+  --brand-red-deep: #931317;
+
+  /* Light Mode (Default Ground) */
+  --bg: #FFFFFF;
+  --surface: #F5F5F5;
+  --surface-alt: #EDEDED;
+  --ink: #000000;
+  --ink-body: #4B4F58;
+  --ink-muted: #595D66;
+  --line: rgba(0, 0, 0, 0.12);
+  --line-strong: rgba(0, 0, 0, 0.24);
+
+  /* Dark Studio Surfaces (used for hero, flagship, dark bento) */
+  --dark-bg: #06070A;
+  --dark-surface: #111318;
+  --dark-ink: #FFFFFF;
+  --dark-body: #D6D8DE;
+  --dark-muted: #A4A9B4;
+  --dark-line: rgba(255, 255, 255, 0.14);
+
+  /* Typography (2 brand families only, zero monospace) */
+  --font-display: 'Saira Condensed', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  /* Strict 3-size body scale below hero */
+  --text-h2: clamp(2rem, 3.6vw, 3rem);
+  --text-body: 1rem;
+  --text-sm: 0.875rem;
+
+  /* System-wide transformation: Square off (2px crisp chamfer everywhere) */
+  --radius-surface: 2px;
+  --radius-control: 2px;
+
+  /* Responsive layout grid tokens (Material 5 breakpoints) */
+  --page-margin: 16px;
+  --grid-gutter: 16px;
+  --container-max: 1360px;
+
+  /* Spacing rhythm */
+  --section-gap: clamp(3.5rem, 6.5vw, 5.5rem);
+
+  /* Motion */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 180ms;
+
+  /* Active header surfaces */
+  --header-bg: rgba(255, 255, 255, 0.94);
+  --header-border: rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] {
+  --bg: #06070A;
+  --surface: #111318;
+  --surface-alt: #181B22;
+  --ink: #FFFFFF;
+  --ink-body: #D6D8DE;
+  --ink-muted: #A4A9B4;
+  --line: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.28);
+  --header-bg: rgba(6, 7, 10, 0.92);
+  --header-border: rgba(255, 255, 255, 0.16);
+}
+
+@media (min-width: 600px) {
+  :root {
+    --page-margin: 32px;
+    --grid-gutter: 24px;
+  }
+}
+
+@media (min-width: 905px) {
+  :root {
+    --page-margin: 32px;
+    --grid-gutter: 24px;
+  }
+}
+
+@media (min-width: 1240px) {
+  :root {
+    --page-margin: 40px;
+    --grid-gutter: 24px;
+  }
+}
