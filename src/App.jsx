@@ -3,6 +3,7 @@ import { RouterProvider, useRoute } from './components/Router.jsx'
 import Header from './components/Header.jsx'
 import Footer from './components/Footer.jsx'
 import QuoteModal from './components/QuoteModal.jsx'
+import SmoothScroll from './components/SmoothScroll.jsx'
 import HomePage from './pages/HomePage.jsx'
 import CatalogPage from './pages/CatalogPage.jsx'
 import ModelDetailPage from './pages/ModelDetailPage.jsx'
@@ -80,6 +81,7 @@ function AppShell() {
 
   return (
     <>
+      <SmoothScroll path={path} locked={quoteOpen} />
       <Header theme={theme} onToggleTheme={toggleTheme} onOpenQuote={openQuote} />
       <main>{page}</main>
       <Footer onOpenQuote={openQuote} />

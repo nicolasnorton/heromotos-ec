@@ -24,7 +24,33 @@
 }
 
 .site-header.is-scrolled .site-header__bar {
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.site-header--hero-dark .site-header__bar {
+  background-color: rgba(10, 12, 16, 0.48);
+  border-color: rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.site-header--hero-dark .site-header__link {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.site-header--hero-dark .site-header__link:hover,
+.site-header--hero-dark .site-header__link.is-active {
+  color: #FFFFFF;
+}
+
+.site-header--hero-dark .site-header__icon-btn {
+  color: #FFFFFF;
+}
+
+.site-header--hero-dark .site-header__icon-btn:hover {
+  background-color: rgba(255, 255, 255, 0.12);
 }
 
 .site-header__left {

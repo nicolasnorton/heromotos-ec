@@ -32,13 +32,21 @@ export default function Header({ theme, onToggleTheme, onOpenQuote }) {
     return () => window.removeEventListener('keydown', onKey)
   }, [])
 
-  const logoSrc = theme === 'dark' ? '/official/hero-logo.png' : '/official/hero-logo-light.png'
+  const isHeroDark = path === '/' && !scrolled
+  const useLightLogo = theme === 'dark' || isHeroDark
+  const logoSrc = useLightLogo ? '/official/hero-logo.png' : '/official/hero-logo-light.png'
   const logoSrcSet =
-    theme === 'dark' ? '/official/hero-logo@2x.png 2x' : '/official/hero-logo-light@2x.png 2x'
+    useLightLogo ? '/official/hero-logo@2x.png 2x' : '/official/hero-logo-light@2x.png 2x'
 
   return (
     <>
-      <header className={'site-header' + (scrolled ? ' is-scrolled' : '')}>
+      <header
+        className={
+          'site-header' +
+          (scrolled ? ' is-scrolled' : '') +
+          (isHeroDark ? ' site-header--hero-dark' : '')
+        }
+      >
         <div className="site-header__bar">
           <div className="site-header__left">
             <button
